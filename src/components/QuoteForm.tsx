@@ -9,6 +9,7 @@ import {
   withSpamFields,
 } from "@/components/SpamProtectionFields";
 import { brand } from "@/lib/brand";
+import { trackQuoteConversion } from "@/lib/gtag";
 import {
   commercialCoverages,
   emptyQuote,
@@ -158,7 +159,11 @@ export function QuoteForm({
     } catch {
       data = null;
     }
-    setStatus(messageForQuoteResponse(response, data));
+    const next = messageForQuoteResponse(response, data);
+    if (next.kind === "success") {
+      trackQuoteConversion();
+    }
+    setStatus(next);
   }
 
   if (status.kind === "success") {

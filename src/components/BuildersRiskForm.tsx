@@ -9,6 +9,7 @@ import {
   withSpamFields,
 } from "@/components/SpamProtectionFields";
 import { brand } from "@/lib/brand";
+import { trackQuoteConversion } from "@/lib/gtag";
 import {
   US_STATES,
   constructionTypes,
@@ -399,6 +400,9 @@ export function BuildersRiskForm() {
       setStatus({ kind: "error", message: next.message });
       focusFirstError(next.errors);
       return;
+    }
+    if (next.kind === "success") {
+      trackQuoteConversion();
     }
     setStatus(next);
   }
